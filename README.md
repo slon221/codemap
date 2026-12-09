@@ -31,3 +31,5 @@ In Claude Code, `/bug <description>` records the bug, and Claude finds the place
 Folders that are skipped: `.godot`, `addons`, `__pycache__`, `.git`, `venv` and others. Add your own skips in a `.codemapignore` file in the project root (one folder name or path per line).
 
 The `.codemap/bugs.json` and `BUGS.md` files belong in the repo. `index.json` is local.
+
+**Global:** the installer puts the `codemap` command on PATH, the `/codemap` and `/bug` skills in `~/.claude/skills`, the hook in `~/.claude/settings.json` and the rule in `~/.claude/CLAUDE.md`, so it works in every project with `.gd`/`.py` (run `codemap update` once per project).
