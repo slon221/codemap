@@ -50,7 +50,7 @@ def find_root(start=None):
 def cm_dir(root):
     p = os.path.join(root, '.codemap'); os.makedirs(p, exist_ok=True)
     gi = os.path.join(p, '.gitignore')
-    if not os.path.exists(gi): open(gi, 'w').write('index.json\n')   # indeks lokalny, bugs.json do repo
+    if not os.path.exists(gi): open(gi, 'w').write('index.json\ncodemap.html\n')   # indeks + podglad lokalne, bugs.json do repo
     return p
 
 
