@@ -20,6 +20,7 @@ codemap def set_loco           # where it is defined
 codemap refs set_loco          # where it is used (file:line [function])
 codemap show zombie.gd _ready  # code of one function
 codemap todo                   # TODO/FIXME/BUG/HACK comments
+codemap html --open            # preview in the browser (files, functions, search, bugs); refreshes on its own
 codemap bug add "description"  # new bug
 codemap bug at 1 animal.gd _physics_process "what is wrong"   # pin the bug to a function (checks the function exists)
 codemap bug list               # open bugs with their current lines

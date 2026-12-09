@@ -6,6 +6,7 @@
   - `codemap show PLIK FUNKCJA`: kod jednej funkcji.
 - Czytaj tylko linie, ktore codemap wskazal. Nie czytaj calych plikow na slepo.
 - Brak `.codemap/` w projekcie z kodem: odpal `codemap update` (raz). Potem hook sam odswieza indeks po kazdej edycji.
+- Podglad dla usera: `codemap html --open` (plik `.codemap/codemap.html`, odswieza sie sam).
 - Bugi: `codemap bug list` pokazuje otwarte bugi z aktualnym miejscem.
   - Gdy user zglosi bug (`/bug ...`), zapisz go i SAM zlokalizuj: `codemap def` / `refs` / `show`, potem `codemap bug at ID PLIK FUNKCJA "co tam jest nie tak"`.
   - Gdy przy pracy zauwazysz blad, ktorego nie naprawiasz teraz: `codemap bug add` + `bug at`.

@@ -18,9 +18,11 @@ Komendy:
   codemap bug at ID PLIK FUNKCJA [notatka]   przypnij bug do funkcji (sprawdza, czy istnieje)
   codemap bug note ID "tekst"    dopisz notatke
   codemap bug done ID ["jak"]    oznacz jako naprawiony
+  codemap html [--open]          podglad w przegladarce: .codemap/codemap.html (odswieza sie sam po update/bug/edycji)
   codemap hook                   (dla hooka Claude Code) czyta JSON ze stdin, odswieza edytowany plik
 """
 import ast, json, os, re, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 EXT = ('.gd', '.py')
 SKIP_DIRS = {'.git', '.godot', '.import', '__pycache__', '.codemap', 'graphify-out', 'node_modules', '.venv', 'venv',
@@ -234,6 +236,8 @@ def update(root, full=False, quiet=False):
     for r in list(files):
         if r not in seen: del files[r]
     save_index(root, idx)
+    try: html(root, idx)
+    except Exception as ex: print('HTML_FAIL', ex, file=sys.stderr)
     if not quiet: print(f'codemap: {len(files)} plikow, {sum(len(f["sy"]) for f in files.values())} symboli, odswiezono {n_up} ({time.time() - t0:.2f}s) -> {root}')
     return idx
 
@@ -427,6 +431,24 @@ def cmd_bug(root, a):
         sys.exit('bug: add | list [--all] | at ID PLIK FUNKCJA [notatka] | note ID tekst | done ID [jak] | reopen ID')
 
 
+def html(root, idx=None, open_it=False):
+    import codemap_html
+    p = codemap_html.write(root, idx or load_index(root), load_bugs(root))
+    if open_it:
+        import webbrowser; webbrowser.open('file:///' + p.replace(os.sep, '/'))
+    return p
+
+
+def html_if_exists(root):
+    if os.path.exists(os.path.join(root, '.codemap', 'codemap.html')):
+        try: html(root)
+        except Exception: pass
+
+
+def cmd_html(root, a):
+    idx = ensure(root); print(html(root, idx, '--open' in a))
+
+
 def cmd_hook(_root, a):
     """PostToolUse: odswiez tylko edytowany plik, jesli projekt ma juz .codemap. Nigdy nie blokuje."""
     try:
@@ -437,12 +459,13 @@ def cmd_hook(_root, a):
         r = rel(root, p)
         if r.startswith('..'): return
         idx = load_index(root); idx['files'][r] = parse_file(p); save_index(root, idx)
+        html_if_exists(root)
     except Exception:
         pass
 
 
 CMDS = {'update': None, 'outline': cmd_outline, 'def': cmd_def, 'find': cmd_find, 'refs': cmd_refs, 'show': cmd_show,
-        'files': cmd_files, 'todo': cmd_todo, 'bug': cmd_bug, 'hook': cmd_hook}
+        'files': cmd_files, 'todo': cmd_todo, 'bug': cmd_bug, 'hook': cmd_hook, 'html': cmd_html}
 NEED = {'outline': 1, 'def': 1, 'find': 1, 'refs': 1, 'show': 2}
 
 

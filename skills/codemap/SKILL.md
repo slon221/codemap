@@ -16,6 +16,7 @@ Komenda `codemap` jest w PATH. Indeks lezy w `<projekt>/.codemap/index.json`. Pr
 | `codemap refs NAZWA` | uzycia: `plik:linia [funkcja]  kod` |
 | `codemap show PLIK FUNKCJA` | sam kod funkcji z numerami linii |
 | `codemap files` | pliki: liczba linii i funkcji |
+| `codemap html --open` | podglad w przegladarce (`.codemap/codemap.html`): pliki, funkcje, szukajka, bugi, TODO; odswieza sie sam |
 | `codemap todo` | komentarze TODO / FIXME / BUG / HACK z funkcja |
 
 Pliki mozna podawac skrotem (`zombie.gd`), jesli nazwa jest jednoznaczna.

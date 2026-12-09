@@ -1,3 +1,4 @@
 __pycache__/
 *.pyc
 .codemap/index.json
+.codemap/codemap.html
