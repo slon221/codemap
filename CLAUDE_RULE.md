@@ -1,0 +1,13 @@
+# codemap - spis kodu GDScript/Python (oszczedzanie tokenow)
+- W projektach z kodem `.gd` / `.py`: ZANIM przeczytasz plik, uzyj `codemap` (komenda w PATH):
+  - `codemap outline PLIK -f`: spis funkcji z liniami;
+  - `codemap def NAZWA`: gdzie zdefiniowane;
+  - `codemap refs NAZWA`: uzycia, z nazwa funkcji, w ktorej sa;
+  - `codemap show PLIK FUNKCJA`: kod jednej funkcji.
+- Czytaj tylko linie, ktore codemap wskazal. Nie czytaj calych plikow na slepo.
+- Brak `.codemap/` w projekcie z kodem: odpal `codemap update` (raz). Potem hook sam odswieza indeks po kazdej edycji.
+- Bugi: `codemap bug list` pokazuje otwarte bugi z aktualnym miejscem.
+  - Gdy user zglosi bug (`/bug ...`), zapisz go i SAM zlokalizuj: `codemap def` / `refs` / `show`, potem `codemap bug at ID PLIK FUNKCJA "co tam jest nie tak"`.
+  - Gdy przy pracy zauwazysz blad, ktorego nie naprawiasz teraz: `codemap bug add` + `bug at`.
+  - Po naprawie: `codemap bug done ID "jak naprawione"`.
+- Na poczatku pracy nad kodem w projekcie z `.codemap/bugs.json` rzuc okiem na `codemap bug list` i wspomnij userowi o otwartych bugach w okolicy, ktora ruszasz.
