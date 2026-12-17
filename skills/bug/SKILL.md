@@ -1,28 +1,28 @@
 ---
 name: bug
-description: Zapisz bug do naprawy i przypnij go do miejsca w kodzie (plik + funkcja) przez codemap. Trigger: /bug <opis>, "dodaj buga", "zapisz do naprawy", "lista bugow".
+description: Record a bug to fix later and pin it to its place in the code (file + function) with codemap. Trigger - /bug <description>, "add a bug", "note this for later", "list bugs".
 ---
 
-# /bug - notatka z bugiem do naprawy
+# /bug - a note about a bug to fix
 
-Argument to opis buga od usera. **Nie naprawiaj go teraz**, chyba ze user o to prosi. Zadanie: zapisac bug i znalezc, gdzie trzeba bedzie poprawic.
+The argument is the user's bug description. **Don't fix it now** unless the user asks. The job is to record it and find where the fix will go.
 
-1. Bez argumentu albo `list`: pokaz `codemap bug list` i koniec.
-2. Zapisz: `codemap bug add "<opis usera>"`. Zapamietaj ID.
-3. Zlokalizuj tanio:
-   - `codemap find` / `codemap def` na slowach kluczowych;
-   - `codemap refs` na podejrzanej funkcji;
-   - `codemap show PLIK FUNKCJA` dla 1-3 kandydatow.
-   Nie czytaj calych plikow.
-4. Przypnij kazde prawdopodobne miejsce: `codemap bug at ID PLIK FUNKCJA "krotko: co tu jest podejrzane"`.
-   - Komenda sprawdza, czy funkcja istnieje. Gdy zwroci "NIE przypieto", popraw nazwe.
-   - Mozna przypiac kilka miejsc.
-5. Jesli lokalizacja jest niepewna, dopisz `codemap bug note ID "hipoteza / co sprawdzic"`.
-6. Odpowiedz userowi krotko: `#ID zapisany` oraz miejsce lub miejsca: `plik:linie funkcja()`, z jednym zdaniem dlaczego.
+1. No argument, or `list`: show `codemap bug list` and stop.
+2. Record it: `codemap bug add "<the user's description>"`. Remember the ID.
+3. Locate it cheaply:
+   - `codemap find` / `codemap def` on the key words;
+   - `codemap refs` on a suspicious function;
+   - `codemap show FILE FUNC` for 1-3 candidates.
+   Don't read whole files.
+4. Pin each likely place: `codemap bug at ID FILE FUNC "short: what looks wrong here"`.
+   - The command checks that the function exists. If it prints "NOT pinned", fix the name.
+   - You can pin several places.
+5. If the location is uncertain, add `codemap bug note ID "hypothesis / what to check"`.
+6. Answer the user briefly: `#ID saved` and the place or places as `file:lines function()`, with one sentence on why.
 
-Inne akcje:
-- naprawione: `codemap bug done ID "jak"`;
-- ponownie otwarte: `codemap bug reopen ID`;
-- wszystkie, takze naprawione: `codemap bug list --all`.
+Other actions:
+- fixed: `codemap bug done ID "how"`;
+- reopen: `codemap bug reopen ID`;
+- all bugs, including fixed: `codemap bug list --all`.
 
-Bugi sa w `.codemap/bugs.json`, a czytelna kopia w `.codemap/BUGS.md`. Oba pliki ida do repo.
+Bugs are kept in `.codemap/bugs.json`, with a readable copy in `.codemap/BUGS.md`. Both belong in the repo.

@@ -1,0 +1,28 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 250' width='760' height='250' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>
+<rect width='760' height='250' fill='#ffffff' rx='10'/>
+<text x='24' y='34' font-size='18' font-weight='650' fill='#191919'>Tokens to find and read ONE function</text>
+<text x='24' y='56' font-size='13' fill='#666666'>average per function, every function in the project (tokens ~ characters / 4)</text>
+<rect x='24' y='66' width='12' height='12' rx='3' fill='#257de0'/><text x='42' y='76' font-size='12.5' fill='#191919'>codemap: def + show</text>
+<rect x='190.8' y='66' width='12' height='12' rx='3' fill='#f47230'/><text x='208.8' y='76' font-size='12.5' fill='#191919'>usual: grep + read whole file</text>
+<line x1='190.0' x2='190.0' y1='80' y2='220' stroke='#e6e6e6' stroke-width='1'/>
+<text x='190.0' y='238' font-size='11' fill='#666666' text-anchor='middle'>0</text>
+<line x1='302.5' x2='302.5' y1='80' y2='220' stroke='#e6e6e6' stroke-width='1'/>
+<text x='302.5' y='238' font-size='11' fill='#666666' text-anchor='middle'>2,500</text>
+<line x1='415.0' x2='415.0' y1='80' y2='220' stroke='#e6e6e6' stroke-width='1'/>
+<text x='415.0' y='238' font-size='11' fill='#666666' text-anchor='middle'>5,000</text>
+<line x1='527.5' x2='527.5' y1='80' y2='220' stroke='#e6e6e6' stroke-width='1'/>
+<text x='527.5' y='238' font-size='11' fill='#666666' text-anchor='middle'>7,500</text>
+<line x1='640.0' x2='640.0' y1='80' y2='220' stroke='#e6e6e6' stroke-width='1'/>
+<text x='640.0' y='238' font-size='11' fill='#666666' text-anchor='middle'>10,000</text>
+<text x='178' y='109.0' font-size='13' fill='#191919' text-anchor='end'>Godot game (GDScript)</text>
+<path d='M190,86 h10.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-10.0 z' fill='#257de0'><title>Godot game (GDScript) - codemap: def + show: 310 tokens</title></path>
+<text x='210.0' y='99' font-size='12' fill='#191919'>310 tokens</text>
+<path d='M190,106 h270.7 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-270.7 z' fill='#f47230'><title>Godot game (GDScript) - usual: grep + read whole file: 6,104 tokens</title></path>
+<text x='470.7' y='119' font-size='12' fill='#191919'>6,104 tokens</text>
+<text x='178' y='171.0' font-size='13' fill='#191919' text-anchor='end'>Blender tools (Python)</text>
+<path d='M190,148 h39.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-39.9 z' fill='#257de0'><title>Blender tools (Python) - codemap: def + show: 976 tokens</title></path>
+<text x='239.9' y='161' font-size='12' fill='#191919'>976 tokens</text>
+<path d='M190,168 h397.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-397.4 z' fill='#f47230'><title>Blender tools (Python) - usual: grep + read whole file: 8,920 tokens</title></path>
+<text x='597.4' y='181' font-size='12' fill='#191919'>8,920 tokens</text>
+<line x1='190' x2='190' y1='80' y2='220' stroke='#666666' stroke-width='1'/>
+</svg>

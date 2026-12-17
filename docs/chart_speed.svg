@@ -1,0 +1,28 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 250' width='760' height='250' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>
+<rect width='760' height='250' fill='#ffffff' rx='10'/>
+<text x='24' y='34' font-size='18' font-weight='650' fill='#191919'>Wall time of one lookup</text>
+<text x='24' y='56' font-size='13' fill='#666666'>milliseconds on this PC - both are instant next to an AI reply; the win is tokens, not ms</text>
+<rect x='24' y='66' width='12' height='12' rx='3' fill='#257de0'/><text x='42' y='76' font-size='12.5' fill='#191919'>codemap (python process)</text>
+<rect x='226.8' y='66' width='12' height='12' rx='3' fill='#f47230'/><text x='244.8' y='76' font-size='12.5' fill='#191919'>usual (grep.EXE + read)</text>
+<line x1='190.0' x2='190.0' y1='80' y2='220' stroke='#e6e6e6' stroke-width='1'/>
+<text x='190.0' y='238' font-size='11' fill='#666666' text-anchor='middle'>0</text>
+<line x1='302.5' x2='302.5' y1='80' y2='220' stroke='#e6e6e6' stroke-width='1'/>
+<text x='302.5' y='238' font-size='11' fill='#666666' text-anchor='middle'>200</text>
+<line x1='415.0' x2='415.0' y1='80' y2='220' stroke='#e6e6e6' stroke-width='1'/>
+<text x='415.0' y='238' font-size='11' fill='#666666' text-anchor='middle'>400</text>
+<line x1='527.5' x2='527.5' y1='80' y2='220' stroke='#e6e6e6' stroke-width='1'/>
+<text x='527.5' y='238' font-size='11' fill='#666666' text-anchor='middle'>600</text>
+<line x1='640.0' x2='640.0' y1='80' y2='220' stroke='#e6e6e6' stroke-width='1'/>
+<text x='640.0' y='238' font-size='11' fill='#666666' text-anchor='middle'>800</text>
+<text x='178' y='109.0' font-size='13' fill='#191919' text-anchor='end'>Godot game (GDScript)</text>
+<path d='M190,86 h288.5 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-288.5 z' fill='#257de0'><title>Godot game (GDScript) - codemap (python process): 520 ms</title></path>
+<text x='488.5' y='99' font-size='12' fill='#191919'>520 ms</text>
+<path d='M190,106 h366.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-366.9 z' fill='#f47230'><title>Godot game (GDScript) - usual (grep.EXE + read): 659 ms</title></path>
+<text x='566.9' y='119' font-size='12' fill='#191919'>659 ms</text>
+<text x='178' y='171.0' font-size='13' fill='#191919' text-anchor='end'>Blender tools (Python)</text>
+<path d='M190,148 h244.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-244.4 z' fill='#257de0'><title>Blender tools (Python) - codemap (python process): 442 ms</title></path>
+<text x='444.4' y='161' font-size='12' fill='#191919'>442 ms</text>
+<path d='M190,168 h41.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-41.6 z' fill='#f47230'><title>Blender tools (Python) - usual (grep.EXE + read): 81 ms</title></path>
+<text x='241.6' y='181' font-size='12' fill='#191919'>81 ms</text>
+<line x1='190' x2='190' y1='80' y2='220' stroke='#666666' stroke-width='1'/>
+</svg>

@@ -1,14 +1,14 @@
-# codemap - spis kodu GDScript/Python (oszczedzanie tokenow)
-- W projektach z kodem `.gd` / `.py`: ZANIM przeczytasz plik, uzyj `codemap` (komenda w PATH):
-  - `codemap outline PLIK -f`: spis funkcji z liniami;
-  - `codemap def NAZWA`: gdzie zdefiniowane;
-  - `codemap refs NAZWA`: uzycia, z nazwa funkcji, w ktorej sa;
-  - `codemap show PLIK FUNKCJA`: kod jednej funkcji.
-- Czytaj tylko linie, ktore codemap wskazal. Nie czytaj calych plikow na slepo.
-- Brak `.codemap/` w projekcie z kodem: odpal `codemap update` (raz). Potem hook sam odswieza indeks po kazdej edycji.
-- Podglad dla usera: `codemap html --open` (plik `.codemap/codemap.html`, odswieza sie sam).
-- Bugi: `codemap bug list` pokazuje otwarte bugi z aktualnym miejscem.
-  - Gdy user zglosi bug (`/bug ...`), zapisz go i SAM zlokalizuj: `codemap def` / `refs` / `show`, potem `codemap bug at ID PLIK FUNKCJA "co tam jest nie tak"`.
-  - Gdy przy pracy zauwazysz blad, ktorego nie naprawiasz teraz: `codemap bug add` + `bug at`.
-  - Po naprawie: `codemap bug done ID "jak naprawione"`.
-- Na poczatku pracy nad kodem w projekcie z `.codemap/bugs.json` rzuc okiem na `codemap bug list` i wspomnij userowi o otwartych bugach w okolicy, ktora ruszasz.
+# codemap - code map with line numbers (saves tokens)
+- In projects with code (GDScript, Python, JS/TS, C#, Java, Kotlin, Swift, Go, Rust, C/C++, PHP, Lua, Ruby), use `codemap` (on PATH) BEFORE reading a file:
+  - `codemap outline FILE -f`: functions and classes with line ranges;
+  - `codemap def NAME`: where it is defined;
+  - `codemap refs NAME`: usages, with the enclosing function (plus Godot .tscn signal connections);
+  - `codemap show FILE FUNC`: the code of one function only.
+- Read only the lines codemap points to, never whole files blindly.
+- No `.codemap/` in a project with code: run `codemap update` once. After that the hook refreshes the index after every edit.
+- To show the user a preview: `codemap html --open` (the file `.codemap/codemap.html`, refreshes by itself).
+- Bugs: `codemap bug list` shows open bugs with their current location.
+  - When the user reports a bug (`/bug ...`), record it and locate it YOURSELF with `def` / `refs` / `show`, then run `codemap bug at ID FILE FUNC "what looks wrong there"`.
+  - When you spot a bug you are not fixing right now: `codemap bug add` + `bug at`.
+  - After fixing one: `codemap bug done ID "how"`.
+- When you start working in a project that has `.codemap/bugs.json`, glance at `codemap bug list` and mention open bugs in the area you are touching.
