@@ -19,7 +19,7 @@ description: Line-numbered code map (outline/def/refs/show) for GDScript, Python
 | `codemap todo` | TODO / FIXME / BUG / HACK comments with their function |
 | `codemap html --open` | browser view: files, outline, search, bugs, TODOs |
 
-A short file name (`zombie.gd`) is enough when it is unambiguous. A file that is not indexed yet is indexed on first use.
+A short file name (`inventory.py`) is enough when it is unambiguous. A file that is not indexed yet is indexed on first use.
 
 Order of work:
 1. `def` or `outline -f`;

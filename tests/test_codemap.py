@@ -6,7 +6,7 @@ import codemap, codemap_langs, gen_synthetic
 S = os.path.join(HERE, 'samples')
 EXPECT = {   # file: {name: (start, end)}
     'sample.ts': {'Player': (6, 14), 'constructor': (8, 8), 'takeDamage': (9, 12), 'alive': (13, 13), 'spawn': (15, 18), 'heal': (19, 21), 'onClick': (22, 22)},
-    'Sample.cs': {'Zombie': (4, 16), 'Update': (8, 11), 'Attack': (12, 14), 'ToString': (15, 15)},
+    'Sample.cs': {'Order': (4, 16), 'Update': (8, 11), 'Charge': (12, 14), 'ToString': (15, 15)},
     'Sample.java': {'Inventory': (2, 9), 'add': (5, 7), 'first': (8, 8)},
     'sample.go': {'Server': (2, 4), 'NewServer': (7, 9), 'Start': (10, 13)},
     'sample.rs': {'new': (5, 7), 'hit': (11, 13), 'main_loop': (15, 15)},

@@ -193,8 +193,8 @@ GENS = {'.ts': ts, '.cs': cs, '.java': java, '.kt': kotlin, '.swift': swift, '.g
 
 
 def make(ext, size, seed):
-    """size: 'small' (1 class, 3 members) or 'big' (thousands of members)"""
+    """size: 'small' (1 class, 3 members), 'medium' (a typical source file, ~150-400 lines) or 'big' (thousands of members)"""
     rnd = random.Random(seed); f = F()
-    n_cls, n_meth = (1, 3) if size == 'small' else (150, 25)
+    n_cls, n_meth = {'small': (1, 3), 'medium': (3, 12), 'big': (150, 25)}[size]
     GENS[ext](rnd, f, n_cls, n_meth)
     return '\n'.join(f.lines) + '\n', f.truth

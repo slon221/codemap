@@ -8,17 +8,346 @@ body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 -apple-system,
 .btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:10px 18px;border-radius:9px;font-weight:600;margin:0 10px 26px 0}
 .btn.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:22px;overflow-x:auto}
-.card img{max-width:100%;height:auto;display:block;border-radius:10px}
+.card svg{max-width:100%;height:auto;display:block;border-radius:10px}
 table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}th{color:var(--mut);font-weight:600}
 .note{color:var(--mut);font-size:13px}
 </style></head><body><div class=w>
 <h1><b>codemap</b> benchmark</h1>
 <div class=lead>How well does it find functions, and how many tokens does it save an AI coding agent? Every number below is from <code>tests/bench.py</code> (2026-12-17). Results contain only counts - no file names, no code.</div>
-<a class=btn href="demo.html">Open the live demo viewer</a><a class="btn alt" href="https://github.com/">Back to the repository</a>
-<div class=card><img src="chart_tokens_function.svg" alt="chart_tokens_function.svg"></div><div class=card><img src="chart_tokens_file.svg" alt="chart_tokens_file.svg"></div><div class=card><img src="chart_speed.svg" alt="chart_speed.svg"></div>
-<div class=card><h3 style="margin-top:0">Accuracy</h3><table><thead><tr><th>Corpus</th><th>Ground truth</th><th>Files</th><th>Lines</th><th>Biggest file (lines)</th><th>Functions</th><th>Found</th><th>Missed</th><th>False hits</th><th>End line right</th></tr></thead><tbody><tr><td>GDScript - a real Godot game</td><td>Godot engine (loads every script)</td><td>137</td><td>32,394</td><td>2,183</td><td>1,658</td><td>100.0%</td><td>0</td><td>0</td><td>n/a</td></tr><tr><td>Python - real libraries</td><td>CPython ast</td><td>44</td><td>17,271</td><td>3,682</td><td>700</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>Python - fallback parser*</td><td>CPython ast</td><td>44</td><td>17,271</td><td>3,682</td><td>700</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>TypeScript/JS - generated</td><td>known answers (traps included)</td><td>22</td><td>46,567</td><td>23,224</td><td>11,180</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>C# - generated</td><td>known answers (traps included)</td><td>22</td><td>29,044</td><td>14,333</td><td>7,560</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>Java - generated</td><td>known answers (traps included)</td><td>22</td><td>38,059</td><td>18,867</td><td>7,560</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>Kotlin - generated</td><td>known answers (traps included)</td><td>22</td><td>32,507</td><td>16,282</td><td>7,880</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>Swift - generated</td><td>known answers (traps included)</td><td>22</td><td>29,165</td><td>14,453</td><td>7,560</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>Go - generated</td><td>known answers (traps included)</td><td>22</td><td>46,688</td><td>23,403</td><td>7,560</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>Rust - generated</td><td>known answers (traps included)</td><td>22</td><td>33,423</td><td>16,730</td><td>7,880</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>C/C++ - generated</td><td>known answers (traps included)</td><td>22</td><td>35,956</td><td>17,722</td><td>7,880</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>PHP - generated</td><td>known answers (traps included)</td><td>22</td><td>34,930</td><td>17,269</td><td>7,880</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>Lua - generated</td><td>known answers (traps included)</td><td>22</td><td>53,728</td><td>26,665</td><td>7,560</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>Ruby - generated</td><td>known answers (traps included)</td><td>22</td><td>42,008</td><td>20,803</td><td>7,560</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr></tbody></table>
+<a class=btn href="demo.html">Open the live demo viewer</a><a class="btn alt" href="https://github.com/slon221/codemap">Repository</a>
+<div class=card><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 780 504' width='100%' height='504' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>
+<rect width='780' height='504' fill='#ffffff' rx='10'/>
+<text x='24' y='34' font-size='18' font-weight='650' fill='#191919'>Functions found, per language</text>
+<text x='24' y='56' font-size='13' fill='#666666'>share of real functions codemap finds; 0 false hits in every row (table below)</text>
+<line x1='210.0' x2='210.0' y1='66' y2='474' stroke='#e6e6e6' stroke-width='1'/>
+<text x='210.0' y='492' font-size='11' fill='#666666' text-anchor='middle'>0.0%</text>
+<line x1='322.5' x2='322.5' y1='66' y2='474' stroke='#e6e6e6' stroke-width='1'/>
+<text x='322.5' y='492' font-size='11' fill='#666666' text-anchor='middle'>25.0%</text>
+<line x1='435.0' x2='435.0' y1='66' y2='474' stroke='#e6e6e6' stroke-width='1'/>
+<text x='435.0' y='492' font-size='11' fill='#666666' text-anchor='middle'>50.0%</text>
+<line x1='547.5' x2='547.5' y1='66' y2='474' stroke='#e6e6e6' stroke-width='1'/>
+<text x='547.5' y='492' font-size='11' fill='#666666' text-anchor='middle'>75.0%</text>
+<line x1='660.0' x2='660.0' y1='66' y2='474' stroke='#e6e6e6' stroke-width='1'/>
+<text x='660.0' y='492' font-size='11' fill='#666666' text-anchor='middle'>100.0%</text>
+<text x='198' y='85.0' font-size='13' fill='#191919' text-anchor='end'>GDScript (real project)</text>
+<path d='M210,72 h446.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-446.0 z' fill='#257de0'><title>GDScript (real project) - found: 100.0% </title></path>
+<text x='666.0' y='85' font-size='12' fill='#191919'>100.0% </text>
+<text x='198' y='113.0' font-size='13' fill='#191919' text-anchor='end'>Python (real library code)</text>
+<path d='M210,100 h446.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-446.0 z' fill='#257de0'><title>Python (real library code) - found: 100.0% </title></path>
+<text x='666.0' y='113' font-size='12' fill='#191919'>100.0% </text>
+<text x='198' y='141.0' font-size='13' fill='#191919' text-anchor='end'>Python fallback (real code)</text>
+<path d='M210,128 h446.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-446.0 z' fill='#257de0'><title>Python fallback (real code) - found: 100.0% </title></path>
+<text x='666.0' y='141' font-size='12' fill='#191919'>100.0% </text>
+<text x='198' y='169.0' font-size='13' fill='#191919' text-anchor='end'>TypeScript/JS (generated)</text>
+<path d='M210,156 h446.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-446.0 z' fill='#257de0'><title>TypeScript/JS (generated) - found: 100.0% </title></path>
+<text x='666.0' y='169' font-size='12' fill='#191919'>100.0% </text>
+<text x='198' y='197.0' font-size='13' fill='#191919' text-anchor='end'>C# (generated)</text>
+<path d='M210,184 h446.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-446.0 z' fill='#257de0'><title>C# (generated) - found: 100.0% </title></path>
+<text x='666.0' y='197' font-size='12' fill='#191919'>100.0% </text>
+<text x='198' y='225.0' font-size='13' fill='#191919' text-anchor='end'>Java (generated)</text>
+<path d='M210,212 h446.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-446.0 z' fill='#257de0'><title>Java (generated) - found: 100.0% </title></path>
+<text x='666.0' y='225' font-size='12' fill='#191919'>100.0% </text>
+<text x='198' y='253.0' font-size='13' fill='#191919' text-anchor='end'>Kotlin (generated)</text>
+<path d='M210,240 h446.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-446.0 z' fill='#257de0'><title>Kotlin (generated) - found: 100.0% </title></path>
+<text x='666.0' y='253' font-size='12' fill='#191919'>100.0% </text>
+<text x='198' y='281.0' font-size='13' fill='#191919' text-anchor='end'>Swift (generated)</text>
+<path d='M210,268 h446.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-446.0 z' fill='#257de0'><title>Swift (generated) - found: 100.0% </title></path>
+<text x='666.0' y='281' font-size='12' fill='#191919'>100.0% </text>
+<text x='198' y='309.0' font-size='13' fill='#191919' text-anchor='end'>Go (generated)</text>
+<path d='M210,296 h446.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-446.0 z' fill='#257de0'><title>Go (generated) - found: 100.0% </title></path>
+<text x='666.0' y='309' font-size='12' fill='#191919'>100.0% </text>
+<text x='198' y='337.0' font-size='13' fill='#191919' text-anchor='end'>Rust (generated)</text>
+<path d='M210,324 h446.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-446.0 z' fill='#257de0'><title>Rust (generated) - found: 100.0% </title></path>
+<text x='666.0' y='337' font-size='12' fill='#191919'>100.0% </text>
+<text x='198' y='365.0' font-size='13' fill='#191919' text-anchor='end'>C/C++ (generated)</text>
+<path d='M210,352 h446.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-446.0 z' fill='#257de0'><title>C/C++ (generated) - found: 100.0% </title></path>
+<text x='666.0' y='365' font-size='12' fill='#191919'>100.0% </text>
+<text x='198' y='393.0' font-size='13' fill='#191919' text-anchor='end'>PHP (generated)</text>
+<path d='M210,380 h446.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-446.0 z' fill='#257de0'><title>PHP (generated) - found: 100.0% </title></path>
+<text x='666.0' y='393' font-size='12' fill='#191919'>100.0% </text>
+<text x='198' y='421.0' font-size='13' fill='#191919' text-anchor='end'>Lua (generated)</text>
+<path d='M210,408 h446.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-446.0 z' fill='#257de0'><title>Lua (generated) - found: 100.0% </title></path>
+<text x='666.0' y='421' font-size='12' fill='#191919'>100.0% </text>
+<text x='198' y='449.0' font-size='13' fill='#191919' text-anchor='end'>Ruby (generated)</text>
+<path d='M210,436 h446.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-446.0 z' fill='#257de0'><title>Ruby (generated) - found: 100.0% </title></path>
+<text x='666.0' y='449' font-size='12' fill='#191919'>100.0% </text>
+<line x1='210' x2='210' y1='66' y2='474' stroke='#666666' stroke-width='1'/>
+</svg></div><div class=card><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 780 476' width='100%' height='476' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>
+<rect width='780' height='476' fill='#ffffff' rx='10'/>
+<text x='24' y='34' font-size='18' font-weight='650' fill='#191919'>Tokens saved to find and read ONE function</text>
+<text x='24' y='56' font-size='13' fill='#666666'>codemap def + show vs. grep + reading the whole file, every function in each project</text>
+<line x1='210.0' x2='210.0' y1='66' y2='446' stroke='#e6e6e6' stroke-width='1'/>
+<text x='210.0' y='464' font-size='11' fill='#666666' text-anchor='middle'>0.0%</text>
+<line x1='322.5' x2='322.5' y1='66' y2='446' stroke='#e6e6e6' stroke-width='1'/>
+<text x='322.5' y='464' font-size='11' fill='#666666' text-anchor='middle'>25.0%</text>
+<line x1='435.0' x2='435.0' y1='66' y2='446' stroke='#e6e6e6' stroke-width='1'/>
+<text x='435.0' y='464' font-size='11' fill='#666666' text-anchor='middle'>50.0%</text>
+<line x1='547.5' x2='547.5' y1='66' y2='446' stroke='#e6e6e6' stroke-width='1'/>
+<text x='547.5' y='464' font-size='11' fill='#666666' text-anchor='middle'>75.0%</text>
+<line x1='660.0' x2='660.0' y1='66' y2='446' stroke='#e6e6e6' stroke-width='1'/>
+<text x='660.0' y='464' font-size='11' fill='#666666' text-anchor='middle'>100.0%</text>
+<text x='198' y='85.0' font-size='13' fill='#191919' text-anchor='end'>GDScript (real project)</text>
+<path d='M210,72 h423.1 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-423.1 z' fill='#257de0'><title>GDScript (real project) - saved: 94.9% </title></path>
+<text x='643.1' y='85' font-size='12' fill='#191919'>94.9% </text>
+<text x='198' y='113.0' font-size='13' fill='#191919' text-anchor='end'>Python (real project)</text>
+<path d='M210,100 h396.7 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-396.7 z' fill='#257de0'><title>Python (real project) - saved: 89.1% </title></path>
+<text x='616.7' y='113' font-size='12' fill='#191919'>89.1% </text>
+<text x='198' y='141.0' font-size='13' fill='#191919' text-anchor='end'>TypeScript/JS (generated)</text>
+<path d='M210,128 h433.8 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-433.8 z' fill='#257de0'><title>TypeScript/JS (generated) - saved: 97.3% </title></path>
+<text x='653.8' y='141' font-size='12' fill='#191919'>97.3% </text>
+<text x='198' y='169.0' font-size='13' fill='#191919' text-anchor='end'>C# (generated)</text>
+<path d='M210,156 h429.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-429.4 z' fill='#257de0'><title>C# (generated) - saved: 96.3% </title></path>
+<text x='649.4' y='169' font-size='12' fill='#191919'>96.3% </text>
+<text x='198' y='197.0' font-size='13' fill='#191919' text-anchor='end'>Java (generated)</text>
+<path d='M210,184 h429.5 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-429.5 z' fill='#257de0'><title>Java (generated) - saved: 96.3% </title></path>
+<text x='649.5' y='197' font-size='12' fill='#191919'>96.3% </text>
+<text x='198' y='225.0' font-size='13' fill='#191919' text-anchor='end'>Kotlin (generated)</text>
+<path d='M210,212 h429.7 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-429.7 z' fill='#257de0'><title>Kotlin (generated) - saved: 96.4% </title></path>
+<text x='649.7' y='225' font-size='12' fill='#191919'>96.4% </text>
+<text x='198' y='253.0' font-size='13' fill='#191919' text-anchor='end'>Swift (generated)</text>
+<path d='M210,240 h427.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-427.6 z' fill='#257de0'><title>Swift (generated) - saved: 95.9% </title></path>
+<text x='647.6' y='253' font-size='12' fill='#191919'>95.9% </text>
+<text x='198' y='281.0' font-size='13' fill='#191919' text-anchor='end'>Go (generated)</text>
+<path d='M210,268 h429.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-429.4 z' fill='#257de0'><title>Go (generated) - saved: 96.3% </title></path>
+<text x='649.4' y='281' font-size='12' fill='#191919'>96.3% </text>
+<text x='198' y='309.0' font-size='13' fill='#191919' text-anchor='end'>Rust (generated)</text>
+<path d='M210,296 h429.5 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-429.5 z' fill='#257de0'><title>Rust (generated) - saved: 96.3% </title></path>
+<text x='649.5' y='309' font-size='12' fill='#191919'>96.3% </text>
+<text x='198' y='337.0' font-size='13' fill='#191919' text-anchor='end'>C/C++ (generated)</text>
+<path d='M210,324 h431.8 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-431.8 z' fill='#257de0'><title>C/C++ (generated) - saved: 96.8% </title></path>
+<text x='651.8' y='337' font-size='12' fill='#191919'>96.8% </text>
+<text x='198' y='365.0' font-size='13' fill='#191919' text-anchor='end'>PHP (generated)</text>
+<path d='M210,352 h430.1 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-430.1 z' fill='#257de0'><title>PHP (generated) - saved: 96.5% </title></path>
+<text x='650.1' y='365' font-size='12' fill='#191919'>96.5% </text>
+<text x='198' y='393.0' font-size='13' fill='#191919' text-anchor='end'>Lua (generated)</text>
+<path d='M210,380 h431.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-431.0 z' fill='#257de0'><title>Lua (generated) - saved: 96.7% </title></path>
+<text x='651.0' y='393' font-size='12' fill='#191919'>96.7% </text>
+<text x='198' y='421.0' font-size='13' fill='#191919' text-anchor='end'>Ruby (generated)</text>
+<path d='M210,408 h429.8 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-429.8 z' fill='#257de0'><title>Ruby (generated) - saved: 96.4% </title></path>
+<text x='649.8' y='421' font-size='12' fill='#191919'>96.4% </text>
+<line x1='210' x2='210' y1='66' y2='446' stroke='#666666' stroke-width='1'/>
+</svg></div><div class=card><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 780 932' width='100%' height='932' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>
+<rect width='780' height='932' fill='#ffffff' rx='10'/>
+<text x='24' y='34' font-size='18' font-weight='650' fill='#191919'>Tokens per function lookup</text>
+<text x='24' y='56' font-size='13' fill='#666666'>average per function (tokens ~ characters / 4). Generated files have short functions, real projects are the realistic case</text>
+<rect x='24' y='66' width='12' height='12' rx='3' fill='#257de0'/><text x='42' y='76' font-size='12.5' fill='#191919'>codemap: def + show</text>
+<rect x='190.8' y='66' width='12' height='12' rx='3' fill='#f47230'/><text x='208.8' y='76' font-size='12.5' fill='#191919'>usual: grep + read whole file</text>
+<line x1='210.0' x2='210.0' y1='80' y2='902' stroke='#e6e6e6' stroke-width='1'/>
+<text x='210.0' y='920' font-size='11' fill='#666666' text-anchor='middle'>0</text>
+<line x1='322.5' x2='322.5' y1='80' y2='902' stroke='#e6e6e6' stroke-width='1'/>
+<text x='322.5' y='920' font-size='11' fill='#666666' text-anchor='middle'>2,500</text>
+<line x1='435.0' x2='435.0' y1='80' y2='902' stroke='#e6e6e6' stroke-width='1'/>
+<text x='435.0' y='920' font-size='11' fill='#666666' text-anchor='middle'>5,000</text>
+<line x1='547.5' x2='547.5' y1='80' y2='902' stroke='#e6e6e6' stroke-width='1'/>
+<text x='547.5' y='920' font-size='11' fill='#666666' text-anchor='middle'>7,500</text>
+<line x1='660.0' x2='660.0' y1='80' y2='902' stroke='#e6e6e6' stroke-width='1'/>
+<text x='660.0' y='920' font-size='11' fill='#666666' text-anchor='middle'>10,000</text>
+<text x='198' y='109.0' font-size='13' fill='#191919' text-anchor='end'>GDScript (real project)</text>
+<path d='M210,86 h10.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-10.0 z' fill='#257de0'><title>GDScript (real project) - codemap: def + show: 310 tokens</title></path>
+<text x='230.0' y='99' font-size='12' fill='#191919'>310 tokens</text>
+<path d='M210,106 h270.7 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-270.7 z' fill='#f47230'><title>GDScript (real project) - usual: grep + read whole file: 6,104 tokens</title></path>
+<text x='490.7' y='119' font-size='12' fill='#191919'>6,104 tokens</text>
+<text x='198' y='171.0' font-size='13' fill='#191919' text-anchor='end'>Python (real project)</text>
+<path d='M210,148 h39.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-39.9 z' fill='#257de0'><title>Python (real project) - codemap: def + show: 976 tokens</title></path>
+<text x='259.9' y='161' font-size='12' fill='#191919'>976 tokens</text>
+<path d='M210,168 h397.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-397.4 z' fill='#f47230'><title>Python (real project) - usual: grep + read whole file: 8,920 tokens</title></path>
+<text x='617.4' y='181' font-size='12' fill='#191919'>8,920 tokens</text>
+<text x='198' y='233.0' font-size='13' fill='#191919' text-anchor='end'>TypeScript/JS (generated)</text>
+<path d='M210,210 h1.0 a1.0,1.0 0 0 1 1.0,1.0 v16.0 a1.0,1.0 0 0 1 -1.0,1.0 h-1.0 z' fill='#257de0'><title>TypeScript/JS (generated) - codemap: def + show: 43 tokens</title></path>
+<text x='218.0' y='223' font-size='12' fill='#191919'>43 tokens</text>
+<path d='M210,230 h67.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-67.4 z' fill='#f47230'><title>TypeScript/JS (generated) - usual: grep + read whole file: 1,587 tokens</title></path>
+<text x='287.4' y='243' font-size='12' fill='#191919'>1,587 tokens</text>
+<text x='198' y='295.0' font-size='13' fill='#191919' text-anchor='end'>C# (generated)</text>
+<path d='M210,272 h1.0 a1.0228333333333381,1.0228333333333381 0 0 1 1.0228333333333381,1.0228333333333381 v15.954333333333324 a1.0228333333333381,1.0228333333333381 0 0 1 -1.0228333333333381,1.0228333333333381 h-1.0 z' fill='#257de0'><title>C# (generated) - codemap: def + show: 45 tokens</title></path>
+<text x='218.0' y='285' font-size='12' fill='#191919'>45 tokens</text>
+<path d='M210,292 h51.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-51.4 z' fill='#f47230'><title>C# (generated) - usual: grep + read whole file: 1,231 tokens</title></path>
+<text x='271.4' y='305' font-size='12' fill='#191919'>1,231 tokens</text>
+<text x='198' y='357.0' font-size='13' fill='#191919' text-anchor='end'>Java (generated)</text>
+<path d='M210,334 h1.0 a1.0,1.0 0 0 1 1.0,1.0 v16.0 a1.0,1.0 0 0 1 -1.0,1.0 h-1.0 z' fill='#257de0'><title>Java (generated) - codemap: def + show: 44 tokens</title></path>
+<text x='218.0' y='347' font-size='12' fill='#191919'>44 tokens</text>
+<path d='M210,354 h49.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-49.9 z' fill='#f47230'><title>Java (generated) - usual: grep + read whole file: 1,199 tokens</title></path>
+<text x='269.9' y='367' font-size='12' fill='#191919'>1,199 tokens</text>
+<text x='198' y='419.0' font-size='13' fill='#191919' text-anchor='end'>Kotlin (generated)</text>
+<path d='M210,396 h1.0 a1.0,1.0 0 0 1 1.0,1.0 v16.0 a1.0,1.0 0 0 1 -1.0,1.0 h-1.0 z' fill='#257de0'><title>Kotlin (generated) - codemap: def + show: 40 tokens</title></path>
+<text x='218.0' y='409' font-size='12' fill='#191919'>40 tokens</text>
+<path d='M210,416 h45.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-45.9 z' fill='#f47230'><title>Kotlin (generated) - usual: grep + read whole file: 1,108 tokens</title></path>
+<text x='265.9' y='429' font-size='12' fill='#191919'>1,108 tokens</text>
+<text x='198' y='481.0' font-size='13' fill='#191919' text-anchor='end'>Swift (generated)</text>
+<path d='M210,458 h1.0 a1.0,1.0 0 0 1 1.0,1.0 v16.0 a1.0,1.0 0 0 1 -1.0,1.0 h-1.0 z' fill='#257de0'><title>Swift (generated) - codemap: def + show: 39 tokens</title></path>
+<text x='218.0' y='471' font-size='12' fill='#191919'>39 tokens</text>
+<path d='M210,478 h38.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-38.9 z' fill='#f47230'><title>Swift (generated) - usual: grep + read whole file: 952 tokens</title></path>
+<text x='258.9' y='491' font-size='12' fill='#191919'>952 tokens</text>
+<text x='198' y='543.0' font-size='13' fill='#191919' text-anchor='end'>Go (generated)</text>
+<path d='M210,520 h1.0 a1.0,1.0 0 0 1 1.0,1.0 v16.0 a1.0,1.0 0 0 1 -1.0,1.0 h-1.0 z' fill='#257de0'><title>Go (generated) - codemap: def + show: 42 tokens</title></path>
+<text x='218.0' y='533' font-size='12' fill='#191919'>42 tokens</text>
+<path d='M210,540 h46.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-46.9 z' fill='#f47230'><title>Go (generated) - usual: grep + read whole file: 1,131 tokens</title></path>
+<text x='266.9' y='553' font-size='12' fill='#191919'>1,131 tokens</text>
+<text x='198' y='605.0' font-size='13' fill='#191919' text-anchor='end'>Rust (generated)</text>
+<path d='M210,582 h1.0 a1.0,1.0 0 0 1 1.0,1.0 v16.0 a1.0,1.0 0 0 1 -1.0,1.0 h-1.0 z' fill='#257de0'><title>Rust (generated) - codemap: def + show: 44 tokens</title></path>
+<text x='218.0' y='595' font-size='12' fill='#191919'>44 tokens</text>
+<path d='M210,602 h49.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-49.6 z' fill='#f47230'><title>Rust (generated) - usual: grep + read whole file: 1,190 tokens</title></path>
+<text x='269.6' y='615' font-size='12' fill='#191919'>1,190 tokens</text>
+<text x='198' y='667.0' font-size='13' fill='#191919' text-anchor='end'>C/C++ (generated)</text>
+<path d='M210,644 h1.0 a1.0,1.0 0 0 1 1.0,1.0 v16.0 a1.0,1.0 0 0 1 -1.0,1.0 h-1.0 z' fill='#257de0'><title>C/C++ (generated) - codemap: def + show: 38 tokens</title></path>
+<text x='218.0' y='657' font-size='12' fill='#191919'>38 tokens</text>
+<path d='M210,664 h49.7 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-49.7 z' fill='#f47230'><title>C/C++ (generated) - usual: grep + read whole file: 1,194 tokens</title></path>
+<text x='269.7' y='677' font-size='12' fill='#191919'>1,194 tokens</text>
+<text x='198' y='729.0' font-size='13' fill='#191919' text-anchor='end'>PHP (generated)</text>
+<path d='M210,706 h1.0 a1.0,1.0 0 0 1 1.0,1.0 v16.0 a1.0,1.0 0 0 1 -1.0,1.0 h-1.0 z' fill='#257de0'><title>PHP (generated) - codemap: def + show: 43 tokens</title></path>
+<text x='218.0' y='719' font-size='12' fill='#191919'>43 tokens</text>
+<path d='M210,726 h51.1 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-51.1 z' fill='#f47230'><title>PHP (generated) - usual: grep + read whole file: 1,225 tokens</title></path>
+<text x='271.1' y='739' font-size='12' fill='#191919'>1,225 tokens</text>
+<text x='198' y='791.0' font-size='13' fill='#191919' text-anchor='end'>Lua (generated)</text>
+<path d='M210,768 h1.0 a1.0484375000000057,1.0484375000000057 0 0 1 1.0484375000000057,1.0484375000000057 v15.903124999999989 a1.0484375000000057,1.0484375000000057 0 0 1 -1.0484375000000057,1.0484375000000057 h-1.0 z' fill='#257de0'><title>Lua (generated) - codemap: def + show: 47 tokens</title></path>
+<text x='218.1' y='781' font-size='12' fill='#191919'>47 tokens</text>
+<path d='M210,788 h59.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-59.0 z' fill='#f47230'><title>Lua (generated) - usual: grep + read whole file: 1,401 tokens</title></path>
+<text x='279.0' y='801' font-size='12' fill='#191919'>1,401 tokens</text>
+<text x='198' y='853.0' font-size='13' fill='#191919' text-anchor='end'>Ruby (generated)</text>
+<path d='M210,830 h1.0 a1.0,1.0 0 0 1 1.0,1.0 v16.0 a1.0,1.0 0 0 1 -1.0,1.0 h-1.0 z' fill='#257de0'><title>Ruby (generated) - codemap: def + show: 37 tokens</title></path>
+<text x='218.0' y='843' font-size='12' fill='#191919'>37 tokens</text>
+<path d='M210,850 h41.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-41.6 z' fill='#f47230'><title>Ruby (generated) - usual: grep + read whole file: 1,014 tokens</title></path>
+<text x='261.6' y='863' font-size='12' fill='#191919'>1,014 tokens</text>
+<line x1='210' x2='210' y1='80' y2='902' stroke='#666666' stroke-width='1'/>
+</svg></div><div class=card><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 780 476' width='100%' height='476' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>
+<rect width='780' height='476' fill='#ffffff' rx='10'/>
+<text x='24' y='34' font-size='18' font-weight='650' fill='#191919'>Tokens saved to learn what is in ONE file</text>
+<text x='24' y='56' font-size='13' fill='#666666'>codemap outline -f vs. reading the whole file</text>
+<line x1='210.0' x2='210.0' y1='66' y2='446' stroke='#e6e6e6' stroke-width='1'/>
+<text x='210.0' y='464' font-size='11' fill='#666666' text-anchor='middle'>0.0%</text>
+<line x1='322.5' x2='322.5' y1='66' y2='446' stroke='#e6e6e6' stroke-width='1'/>
+<text x='322.5' y='464' font-size='11' fill='#666666' text-anchor='middle'>25.0%</text>
+<line x1='435.0' x2='435.0' y1='66' y2='446' stroke='#e6e6e6' stroke-width='1'/>
+<text x='435.0' y='464' font-size='11' fill='#666666' text-anchor='middle'>50.0%</text>
+<line x1='547.5' x2='547.5' y1='66' y2='446' stroke='#e6e6e6' stroke-width='1'/>
+<text x='547.5' y='464' font-size='11' fill='#666666' text-anchor='middle'>75.0%</text>
+<line x1='660.0' x2='660.0' y1='66' y2='446' stroke='#e6e6e6' stroke-width='1'/>
+<text x='660.0' y='464' font-size='11' fill='#666666' text-anchor='middle'>100.0%</text>
+<text x='198' y='85.0' font-size='13' fill='#191919' text-anchor='end'>GDScript (real project)</text>
+<path d='M210,72 h398.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-398.4 z' fill='#257de0'><title>GDScript (real project) - outline: 89.4% </title></path>
+<text x='618.4' y='85' font-size='12' fill='#191919'>89.4% </text>
+<text x='198' y='113.0' font-size='13' fill='#191919' text-anchor='end'>Python (real project)</text>
+<path d='M210,100 h426.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-426.6 z' fill='#257de0'><title>Python (real project) - outline: 95.7% </title></path>
+<text x='646.6' y='113' font-size='12' fill='#191919'>95.7% </text>
+<text x='198' y='141.0' font-size='13' fill='#191919' text-anchor='end'>TypeScript/JS (generated)</text>
+<path d='M210,128 h206.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-206.3 z' fill='#257de0'><title>TypeScript/JS (generated) - outline: 46.7% </title></path>
+<text x='426.3' y='141' font-size='12' fill='#191919'>46.7% </text>
+<text x='198' y='169.0' font-size='13' fill='#191919' text-anchor='end'>C# (generated)</text>
+<path d='M210,156 h247.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-247.9 z' fill='#257de0'><title>C# (generated) - outline: 56.0% </title></path>
+<text x='467.9' y='169' font-size='12' fill='#191919'>56.0% </text>
+<text x='198' y='197.0' font-size='13' fill='#191919' text-anchor='end'>Java (generated)</text>
+<path d='M210,184 h235.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-235.4 z' fill='#257de0'><title>Java (generated) - outline: 53.2% </title></path>
+<text x='455.4' y='197' font-size='12' fill='#191919'>53.2% </text>
+<text x='198' y='225.0' font-size='13' fill='#191919' text-anchor='end'>Kotlin (generated)</text>
+<path d='M210,212 h214.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-214.4 z' fill='#257de0'><title>Kotlin (generated) - outline: 48.5% </title></path>
+<text x='434.4' y='225' font-size='12' fill='#191919'>48.5% </text>
+<text x='198' y='253.0' font-size='13' fill='#191919' text-anchor='end'>Swift (generated)</text>
+<path d='M210,240 h185.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-185.3 z' fill='#257de0'><title>Swift (generated) - outline: 42.1% </title></path>
+<text x='405.3' y='253' font-size='12' fill='#191919'>42.1% </text>
+<text x='198' y='281.0' font-size='13' fill='#191919' text-anchor='end'>Go (generated)</text>
+<path d='M210,268 h237.8 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-237.8 z' fill='#257de0'><title>Go (generated) - outline: 53.7% </title></path>
+<text x='457.8' y='281' font-size='12' fill='#191919'>53.7% </text>
+<text x='198' y='309.0' font-size='13' fill='#191919' text-anchor='end'>Rust (generated)</text>
+<path d='M210,296 h188.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-188.3 z' fill='#257de0'><title>Rust (generated) - outline: 42.7% </title></path>
+<text x='408.3' y='309' font-size='12' fill='#191919'>42.7% </text>
+<text x='198' y='337.0' font-size='13' fill='#191919' text-anchor='end'>C/C++ (generated)</text>
+<path d='M210,324 h247.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-247.9 z' fill='#257de0'><title>C/C++ (generated) - outline: 56.0% </title></path>
+<text x='467.9' y='337' font-size='12' fill='#191919'>56.0% </text>
+<text x='198' y='365.0' font-size='13' fill='#191919' text-anchor='end'>PHP (generated)</text>
+<path d='M210,352 h234.5 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-234.5 z' fill='#257de0'><title>PHP (generated) - outline: 53.0% </title></path>
+<text x='454.5' y='365' font-size='12' fill='#191919'>53.0% </text>
+<text x='198' y='393.0' font-size='13' fill='#191919' text-anchor='end'>Lua (generated)</text>
+<path d='M210,380 h322.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-322.0 z' fill='#257de0'><title>Lua (generated) - outline: 72.5% </title></path>
+<text x='542.0' y='393' font-size='12' fill='#191919'>72.5% </text>
+<text x='198' y='421.0' font-size='13' fill='#191919' text-anchor='end'>Ruby (generated)</text>
+<path d='M210,408 h262.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-262.4 z' fill='#257de0'><title>Ruby (generated) - outline: 59.2% </title></path>
+<text x='482.4' y='421' font-size='12' fill='#191919'>59.2% </text>
+<line x1='210' x2='210' y1='66' y2='446' stroke='#666666' stroke-width='1'/>
+</svg></div><div class=card><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 780 932' width='100%' height='932' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>
+<rect width='780' height='932' fill='#ffffff' rx='10'/>
+<text x='24' y='34' font-size='18' font-weight='650' fill='#191919'>Wall time of one lookup</text>
+<text x='24' y='56' font-size='13' fill='#666666'>milliseconds on one PC. codemap starts a Python process each call; the win is tokens, not ms</text>
+<rect x='24' y='66' width='12' height='12' rx='3' fill='#257de0'/><text x='42' y='76' font-size='12.5' fill='#191919'>codemap (python process)</text>
+<rect x='226.8' y='66' width='12' height='12' rx='3' fill='#f47230'/><text x='244.8' y='76' font-size='12.5' fill='#191919'>usual (grep + read)</text>
+<line x1='210.0' x2='210.0' y1='80' y2='902' stroke='#e6e6e6' stroke-width='1'/>
+<text x='210.0' y='920' font-size='11' fill='#666666' text-anchor='middle'>0</text>
+<line x1='322.5' x2='322.5' y1='80' y2='902' stroke='#e6e6e6' stroke-width='1'/>
+<text x='322.5' y='920' font-size='11' fill='#666666' text-anchor='middle'>200</text>
+<line x1='435.0' x2='435.0' y1='80' y2='902' stroke='#e6e6e6' stroke-width='1'/>
+<text x='435.0' y='920' font-size='11' fill='#666666' text-anchor='middle'>400</text>
+<line x1='547.5' x2='547.5' y1='80' y2='902' stroke='#e6e6e6' stroke-width='1'/>
+<text x='547.5' y='920' font-size='11' fill='#666666' text-anchor='middle'>600</text>
+<line x1='660.0' x2='660.0' y1='80' y2='902' stroke='#e6e6e6' stroke-width='1'/>
+<text x='660.0' y='920' font-size='11' fill='#666666' text-anchor='middle'>800</text>
+<text x='198' y='109.0' font-size='13' fill='#191919' text-anchor='end'>GDScript (real project)</text>
+<path d='M210,86 h288.5 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-288.5 z' fill='#257de0'><title>GDScript (real project) - codemap (python process): 520 ms</title></path>
+<text x='508.5' y='99' font-size='12' fill='#191919'>520 ms</text>
+<path d='M210,106 h366.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-366.9 z' fill='#f47230'><title>GDScript (real project) - usual (grep + read): 659 ms</title></path>
+<text x='586.9' y='119' font-size='12' fill='#191919'>659 ms</text>
+<text x='198' y='171.0' font-size='13' fill='#191919' text-anchor='end'>Python (real project)</text>
+<path d='M210,148 h244.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-244.4 z' fill='#257de0'><title>Python (real project) - codemap (python process): 442 ms</title></path>
+<text x='464.4' y='161' font-size='12' fill='#191919'>442 ms</text>
+<path d='M210,168 h41.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-41.6 z' fill='#f47230'><title>Python (real project) - usual (grep + read): 81 ms</title></path>
+<text x='261.6' y='181' font-size='12' fill='#191919'>81 ms</text>
+<text x='198' y='233.0' font-size='13' fill='#191919' text-anchor='end'>TypeScript/JS (generated)</text>
+<path d='M210,210 h165.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-165.0 z' fill='#257de0'><title>TypeScript/JS (generated) - codemap (python process): 300 ms</title></path>
+<text x='385.0' y='223' font-size='12' fill='#191919'>300 ms</text>
+<path d='M210,230 h16.7 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-16.7 z' fill='#f47230'><title>TypeScript/JS (generated) - usual (grep + read): 37 ms</title></path>
+<text x='236.7' y='243' font-size='12' fill='#191919'>37 ms</text>
+<text x='198' y='295.0' font-size='13' fill='#191919' text-anchor='end'>C# (generated)</text>
+<path d='M210,272 h157.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-157.0 z' fill='#257de0'><title>C# (generated) - codemap (python process): 286 ms</title></path>
+<text x='377.0' y='285' font-size='12' fill='#191919'>286 ms</text>
+<path d='M210,292 h17.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-17.3 z' fill='#f47230'><title>C# (generated) - usual (grep + read): 38 ms</title></path>
+<text x='237.3' y='305' font-size='12' fill='#191919'>38 ms</text>
+<text x='198' y='357.0' font-size='13' fill='#191919' text-anchor='end'>Java (generated)</text>
+<path d='M210,334 h160.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-160.3 z' fill='#257de0'><title>Java (generated) - codemap (python process): 292 ms</title></path>
+<text x='380.3' y='347' font-size='12' fill='#191919'>292 ms</text>
+<path d='M210,354 h17.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-17.9 z' fill='#f47230'><title>Java (generated) - usual (grep + read): 39 ms</title></path>
+<text x='237.9' y='367' font-size='12' fill='#191919'>39 ms</text>
+<text x='198' y='419.0' font-size='13' fill='#191919' text-anchor='end'>Kotlin (generated)</text>
+<path d='M210,396 h177.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-177.0 z' fill='#257de0'><title>Kotlin (generated) - codemap (python process): 322 ms</title></path>
+<text x='397.0' y='409' font-size='12' fill='#191919'>322 ms</text>
+<path d='M210,416 h20.1 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-20.1 z' fill='#f47230'><title>Kotlin (generated) - usual (grep + read): 43 ms</title></path>
+<text x='240.1' y='429' font-size='12' fill='#191919'>43 ms</text>
+<text x='198' y='481.0' font-size='13' fill='#191919' text-anchor='end'>Swift (generated)</text>
+<path d='M210,458 h174.7 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-174.7 z' fill='#257de0'><title>Swift (generated) - codemap (python process): 318 ms</title></path>
+<text x='394.7' y='471' font-size='12' fill='#191919'>318 ms</text>
+<path d='M210,478 h19.2 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-19.2 z' fill='#f47230'><title>Swift (generated) - usual (grep + read): 41 ms</title></path>
+<text x='239.2' y='491' font-size='12' fill='#191919'>41 ms</text>
+<text x='198' y='543.0' font-size='13' fill='#191919' text-anchor='end'>Go (generated)</text>
+<path d='M210,520 h178.1 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-178.1 z' fill='#257de0'><title>Go (generated) - codemap (python process): 324 ms</title></path>
+<text x='398.1' y='533' font-size='12' fill='#191919'>324 ms</text>
+<path d='M210,540 h21.2 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-21.2 z' fill='#f47230'><title>Go (generated) - usual (grep + read): 45 ms</title></path>
+<text x='241.2' y='553' font-size='12' fill='#191919'>45 ms</text>
+<text x='198' y='605.0' font-size='13' fill='#191919' text-anchor='end'>Rust (generated)</text>
+<path d='M210,582 h172.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-172.3 z' fill='#257de0'><title>Rust (generated) - codemap (python process): 313 ms</title></path>
+<text x='392.3' y='595' font-size='12' fill='#191919'>313 ms</text>
+<path d='M210,602 h18.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-18.6 z' fill='#f47230'><title>Rust (generated) - usual (grep + read): 40 ms</title></path>
+<text x='238.6' y='615' font-size='12' fill='#191919'>40 ms</text>
+<text x='198' y='667.0' font-size='13' fill='#191919' text-anchor='end'>C/C++ (generated)</text>
+<path d='M210,644 h206.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-206.9 z' fill='#257de0'><title>C/C++ (generated) - codemap (python process): 375 ms</title></path>
+<text x='426.9' y='657' font-size='12' fill='#191919'>375 ms</text>
+<path d='M210,664 h20.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-20.6 z' fill='#f47230'><title>C/C++ (generated) - usual (grep + read): 44 ms</title></path>
+<text x='240.6' y='677' font-size='12' fill='#191919'>44 ms</text>
+<text x='198' y='729.0' font-size='13' fill='#191919' text-anchor='end'>PHP (generated)</text>
+<path d='M210,706 h180.2 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-180.2 z' fill='#257de0'><title>PHP (generated) - codemap (python process): 327 ms</title></path>
+<text x='400.2' y='719' font-size='12' fill='#191919'>327 ms</text>
+<path d='M210,726 h19.1 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-19.1 z' fill='#f47230'><title>PHP (generated) - usual (grep + read): 41 ms</title></path>
+<text x='239.1' y='739' font-size='12' fill='#191919'>41 ms</text>
+<text x='198' y='791.0' font-size='13' fill='#191919' text-anchor='end'>Lua (generated)</text>
+<path d='M210,768 h324.5 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-324.5 z' fill='#257de0'><title>Lua (generated) - codemap (python process): 584 ms</title></path>
+<text x='544.5' y='781' font-size='12' fill='#191919'>584 ms</text>
+<path d='M210,788 h41.1 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-41.1 z' fill='#f47230'><title>Lua (generated) - usual (grep + read): 80 ms</title></path>
+<text x='261.1' y='801' font-size='12' fill='#191919'>80 ms</text>
+<text x='198' y='853.0' font-size='13' fill='#191919' text-anchor='end'>Ruby (generated)</text>
+<path d='M210,830 h179.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-179.9 z' fill='#257de0'><title>Ruby (generated) - codemap (python process): 327 ms</title></path>
+<text x='399.9' y='843' font-size='12' fill='#191919'>327 ms</text>
+<path d='M210,850 h18.7 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-18.7 z' fill='#f47230'><title>Ruby (generated) - usual (grep + read): 40 ms</title></path>
+<text x='238.7' y='863' font-size='12' fill='#191919'>40 ms</text>
+<line x1='210' x2='210' y1='80' y2='902' stroke='#666666' stroke-width='1'/>
+</svg></div>
+<div class=card><h3 style="margin-top:0">Accuracy</h3><table><thead><tr><th>Corpus</th><th>Ground truth</th><th>Files</th><th>Lines</th><th>Biggest file (lines)</th><th>Functions</th><th>Found</th><th>Missed</th><th>False hits</th><th>End line right</th></tr></thead><tbody><tr><td>GDScript - real project</td><td>the Godot engine itself</td><td>137</td><td>32,394</td><td>2,183</td><td>1,658</td><td>100.0%</td><td>0</td><td>0</td><td>n/a</td></tr><tr><td>Python - real library code</td><td>CPython ast</td><td>44</td><td>17,271</td><td>3,682</td><td>700</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>Python fallback* - real code</td><td>CPython ast</td><td>44</td><td>17,271</td><td>3,682</td><td>700</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>TypeScript/JS - generated</td><td>known answers (traps included)</td><td>22</td><td>46,567</td><td>23,224</td><td>11,180</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>C# - generated</td><td>known answers (traps included)</td><td>22</td><td>29,044</td><td>14,333</td><td>7,560</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>Java - generated</td><td>known answers (traps included)</td><td>22</td><td>38,059</td><td>18,867</td><td>7,560</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>Kotlin - generated</td><td>known answers (traps included)</td><td>22</td><td>32,507</td><td>16,282</td><td>7,880</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>Swift - generated</td><td>known answers (traps included)</td><td>22</td><td>29,165</td><td>14,453</td><td>7,560</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>Go - generated</td><td>known answers (traps included)</td><td>22</td><td>46,688</td><td>23,403</td><td>7,560</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>Rust - generated</td><td>known answers (traps included)</td><td>22</td><td>33,423</td><td>16,730</td><td>7,880</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>C/C++ - generated</td><td>known answers (traps included)</td><td>22</td><td>35,956</td><td>17,722</td><td>7,880</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>PHP - generated</td><td>known answers (traps included)</td><td>22</td><td>34,930</td><td>17,269</td><td>7,880</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>Lua - generated</td><td>known answers (traps included)</td><td>22</td><td>53,728</td><td>26,665</td><td>7,560</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr><tr><td>Ruby - generated</td><td>known answers (traps included)</td><td>22</td><td>42,008</td><td>20,803</td><td>7,560</td><td>100.0%</td><td>0</td><td>0</td><td>100.0%</td></tr></tbody></table>
 <p class=note>* The fallback parser is only used for Python files that do not parse (syntax errors mid-edit). Generated files mix strings and comments full of fake definitions, one-line bodies, Allman braces, multi-line signatures, char literals with braces and nested lambdas.</p></div>
-<div class=card><h3 style="margin-top:0">Tokens and speed</h3><table><thead><tr><th>Project</th><th>Files</th><th>Lines</th><th>Functions</th><th>Tokens: usual way</th><th>Tokens: codemap</th><th>Saved</th><th>Outline vs whole file</th><th>Full index build</th></tr></thead><tbody><tr><td>Godot game (GDScript)</td><td>143</td><td>34,066</td><td>1,770</td><td>10,803,348</td><td>549,476</td><td>95%</td><td>89% less</td><td>0.45 s</td></tr><tr><td>Blender tools (Python)</td><td>77</td><td>21,113</td><td>1,212</td><td>10,811,386</td><td>1,183,469</td><td>89%</td><td>96% less</td><td>1.08 s</td></tr></tbody></table>
+<div class=card><h3 style="margin-top:0">Tokens and speed</h3><table><thead><tr><th>Project</th><th>Files</th><th>Lines</th><th>Functions</th><th>Tokens: usual way</th><th>Tokens: codemap</th><th>Saved</th><th>Outline vs whole file</th><th>Full index build</th></tr></thead><tbody><tr><td>GDScript (real project)</td><td>143</td><td>34,066</td><td>1,770</td><td>10,803,348</td><td>549,476</td><td>95%</td><td>89% less</td><td>0.45 s</td></tr><tr><td>Python (real project)</td><td>77</td><td>21,113</td><td>1,212</td><td>10,811,386</td><td>1,183,469</td><td>89%</td><td>96% less</td><td>1.08 s</td></tr><tr><td>TypeScript/JS (generated)</td><td>15</td><td>3,483</td><td>810</td><td>1,285,572</td><td>34,761</td><td>97%</td><td>47% less</td><td>0.09 s</td></tr><tr><td>C# (generated)</td><td>15</td><td>2,290</td><td>540</td><td>664,659</td><td>24,548</td><td>96%</td><td>56% less</td><td>0.09 s</td></tr><tr><td>Java (generated)</td><td>15</td><td>2,799</td><td>540</td><td>647,253</td><td>23,703</td><td>96%</td><td>53% less</td><td>0.09 s</td></tr><tr><td>Kotlin (generated)</td><td>15</td><td>2,574</td><td>585</td><td>648,126</td><td>23,433</td><td>96%</td><td>49% less</td><td>0.07 s</td></tr><tr><td>Swift (generated)</td><td>15</td><td>2,242</td><td>540</td><td>514,285</td><td>21,031</td><td>96%</td><td>42% less</td><td>0.06 s</td></tr><tr><td>Go (generated)</td><td>15</td><td>3,555</td><td>540</td><td>610,928</td><td>22,599</td><td>96%</td><td>54% less</td><td>0.06 s</td></tr><tr><td>Rust (generated)</td><td>15</td><td>2,679</td><td>585</td><td>696,315</td><td>25,608</td><td>96%</td><td>43% less</td><td>0.08 s</td></tr><tr><td>C/C++ (generated)</td><td>15</td><td>2,887</td><td>585</td><td>698,392</td><td>22,111</td><td>97%</td><td>56% less</td><td>0.12 s</td></tr><tr><td>PHP (generated)</td><td>15</td><td>2,707</td><td>585</td><td>716,528</td><td>25,391</td><td>96%</td><td>53% less</td><td>0.09 s</td></tr><tr><td>Lua (generated)</td><td>15</td><td>3,954</td><td>540</td><td>756,369</td><td>25,162</td><td>97%</td><td>72% less</td><td>0.06 s</td></tr><tr><td>Ruby (generated)</td><td>15</td><td>3,117</td><td>540</td><td>547,471</td><td>19,765</td><td>96%</td><td>59% less</td><td>0.07 s</td></tr></tbody></table>
 <p class=note>"Usual way" = grep for the definition, then read the whole file (what an agent does without an index). "codemap" = <code>def</code> + <code>show</code> (only that function's lines). Tokens are estimated as characters / 4 for both sides.</p></div>
 </div></body></html>

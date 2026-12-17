@@ -15,6 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.di
 import codemap, codemap_langs, gen_synthetic
 
 FUNCS = ('func', 'method')
+LANG_NAMES = {'.ts': 'TypeScript/JS', '.cs': 'C#', '.java': 'Java', '.kt': 'Kotlin', '.swift': 'Swift', '.go': 'Go', '.rs': 'Rust',
+              '.cpp': 'C/C++', '.php': 'PHP', '.lua': 'Lua', '.rb': 'Ruby'}
 
 
 def blank_stats():
@@ -143,8 +145,7 @@ def bench_gd(project, godot):
 def bench_synth(small_n=20, big_n=2):
     res = {}
     for ext in gen_synthetic.GENS:
-        lang = {'.ts': 'TypeScript/JS', '.cs': 'C#', '.java': 'Java', '.kt': 'Kotlin', '.swift': 'Swift', '.go': 'Go', '.rs': 'Rust',
-                '.cpp': 'C/C++', '.php': 'PHP', '.lua': 'Lua', '.rb': 'Ruby'}[ext]
+        lang = LANG_NAMES[ext]
         r = {'small': blank_stats(), 'big': blank_stats()}
         for size, n in (('small', small_n), ('big', big_n)):
             for seed in range(n):
@@ -204,13 +205,34 @@ def bench_cost(project, sample=25):
     return out
 
 
+def bench_cost_synth(n_files=15, sample=15):
+    """token + speed comparison for every generated language: a throw-away project of typical-size files"""
+    import shutil
+    out = {}
+    for ext, lang in LANG_NAMES.items():
+        d = tempfile.mkdtemp(prefix='cm_cost_')
+        try:
+            for i in range(n_files):
+                src, _ = gen_synthetic.make(ext, 'medium', 1000 + i)
+                open(os.path.join(d, f'f{i}{ext}'), 'w', encoding='utf-8', newline='\n').write(src)
+            out[lang] = bench_cost(d, sample)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+        print('cost', lang, 'done')
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--py', nargs='*', default=[]); ap.add_argument('--gd'); ap.add_argument('--godot')
-    ap.add_argument('--cost', nargs='*', default=[]); ap.add_argument('--out', default=os.path.join(HERE, 'results.json')); a = ap.parse_args()
+    ap.add_argument('--cost', nargs='*', default=[]); ap.add_argument('--only-cost-synth', action='store_true'); ap.add_argument('--out', default=os.path.join(HERE, 'results.json')); a = ap.parse_args()
+    if a.only_cost_synth:                      # add the per-language cost to an existing results file
+        R = json.load(open(a.out, encoding='utf-8')); R['cost_synth'] = bench_cost_synth()
+        json.dump(R, open(a.out, 'w', encoding='utf-8'), indent=1); return
     R = {'date': time.strftime('%Y-%m-%d'), 'python': None, 'gdscript': None}
     if a.py: R['python'] = bench_python(a.py); print('python done')
     if a.gd and a.godot: R['gdscript'] = bench_gd(a.gd, a.godot); print('gdscript done')
     R['synthetic'] = bench_synth(); print('synthetic done')
+    R['cost_synth'] = bench_cost_synth()
     R['cost'] = {}
     for i, d in enumerate(a.cost):
         c = bench_cost(d); R['cost'][f'project_{i + 1}'] = c

@@ -1,20 +1,20 @@
 using System;
-namespace Game.Core {
+namespace Shop.Core {
     // FIXME: pooling
-    public class Zombie : MonoBehaviour {
-        [SerializeField] private float speed = 2f;
-        public int Health { get; set; }
-        public Zombie(int hp) { Health = hp; }
+    public class Order : EntityBase {
+        [JsonIgnore] private float discount = 2f;
+        public int Total { get; set; }
+        public Order(int hp) { Total = hp; }
         void Update() {
-            if (Health <= 0) { Die(); }
+            if (Total <= 0) { Cancel(); }
             var s = "void Fake() {";
         }
-        private static async Task<bool> Attack(Player target, float dmg) {
-            return await target.Hit(dmg);
+        private static async Task<bool> Charge(Customer target, float amount) {
+            return await target.Pay(amount);
         }
-        public override string ToString() => $"Zombie {Health}";
+        public override string ToString() => $"Order {Total}";
     }
-    public struct Point { public int X; }
-    public interface IHittable { void Hit(float d); }
-    enum State { Idle, Walk }
+    public struct Money { public int X; }
+    public interface IPayable { void Pay(float a); }
+    enum State { Open, Paid }
 }

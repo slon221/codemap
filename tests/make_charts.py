@@ -17,15 +17,16 @@ FONT = "font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'"
 def esc(s): return html.escape(str(s))
 
 
-def hbars(title, subtitle, groups, unit, fname, fmt=lambda v: f'{v:,.0f}'):
+def hbars(title, subtitle, groups, unit, fname, fmt=lambda v: f'{v:,.0f}', vmax_fixed=None):
     """groups: [(label, [(series_name, value, color), ...])] - horizontal grouped bars, one shared axis from 0"""
-    W = 760; left = 190; right = 120; bar = 18; gap_in = 2; gap_grp = 22; top = 86
+    multi = max(len(g[1]) for g in groups) > 1
+    W = 780; left = 210; right = 120; bar = 18; gap_in = 2; gap_grp = 22 if multi else 8; top = 86 if multi else 72
     n_bars = sum(len(g[1]) for g in groups)
     H = top + n_bars * (bar + gap_in) + len(groups) * gap_grp + 40
     raw = max(v for _, ss in groups for _, v, _ in ss) or 1
     mag = 10 ** len(str(int(raw))) / 10
     step = next(m * mag for m in (0.25, 0.5, 1, 2, 2.5, 5, 10) if m * mag * 4 >= raw)
-    vmax = step * 4                                          # nice round axis ticks
+    vmax = vmax_fixed or step * 4                            # nice round axis ticks
     x = lambda v: left + (W - left - right) * v / vmax
     o = [f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {H}' width='{W}' height='{H}' {FONT}>",
          f"<rect width='{W}' height='{H}' fill='{SURF}' rx='10'/>",
@@ -36,7 +37,7 @@ def hbars(title, subtitle, groups, unit, fname, fmt=lambda v: f'{v:,.0f}'):
         for nme, _, col in ss:
             if (nme, col) not in names: names.append((nme, col))
     lx = 24
-    for nme, col in names:                                   # legend (>= 2 series)
+    for nme, col in (names if multi else []):                # legend only for >= 2 series
         o.append(f"<rect x='{lx}' y='66' width='12' height='12' rx='3' fill='{col}'/><text x='{lx + 18}' y='76' font-size='12.5' fill='{INK}'>{esc(nme)}</text>")
         lx += 30 + 7.2 * len(nme)
     for k in range(5):                                       # recessive grid
@@ -69,32 +70,35 @@ acc = []   # (corpus, truth source, files, lines, MB, funcs, found%, missed, fal
 def row(name, src, s):
     acc.append((name, src, s['files'], s['lines'], s['bytes'] / 1e6, s['truth'], pct(s['found'], s['truth']), s['missed'], s['false_pos'],
                 pct(s['end_ok'], s['end_checked']), s['max_lines']))
-if R.get('gdscript'): row('GDScript - a real Godot game', 'Godot engine (loads every script)', R['gdscript'])
+if R.get('gdscript'): row('GDScript - real project', 'the Godot engine itself', R['gdscript'])
 if R.get('python'):
-    row('Python - real libraries', 'CPython ast', R['python']['main'])
-    row('Python - fallback parser*', 'CPython ast', R['python']['regex_fallback'])
+    row('Python - real library code', 'CPython ast', R['python']['main'])
+    row('Python fallback* - real code', 'CPython ast', R['python']['regex_fallback'])
 for lang, r in R.get('synthetic', {}).items():
     s = {k: r['small'][k] + r['big'][k] for k in r['small'] if isinstance(r['small'][k], (int, float))}
     s['max_lines'] = max(r['small']['max_lines'], r['big']['max_lines'])
     row(lang + ' - generated', 'known answers (traps included)', s)
 
 cost = R.get('cost', {})
-labels = {'project_1': 'Godot game (GDScript)', 'project_2': 'Blender tools (Python)'}
-tok_groups, out_groups, speed_groups = [], [], []
-for k, c in cost.items():
-    lab = labels.get(k, k); n = max(1, c['functions']); nf = max(1, c['files'])
+labels = {'project_1': 'GDScript (real project)', 'project_2': 'Python (real project)'}
+allcost = [(labels.get(k, k), c) for k, c in cost.items()] + [(f'{l} (generated)', c) for l, c in R.get('cost_synth', {}).items()]
+tok_groups, saved_groups, out_groups, speed_groups = [], [], [], []
+for lab, c in allcost:
+    n = max(1, c['functions']); nf = max(1, c['files'])
     tok_groups.append((lab, [('codemap: def + show', c['codemap_chars'] / 4 / n, C_CM), ('usual: grep + read whole file', c['normal_chars'] / 4 / n, C_NORM)]))
-    out_groups.append((lab, [('codemap outline -f', c['outline_codemap_chars'] / 4 / nf, C_CM), ('read the whole file', c['outline_normal_chars'] / 4 / nf, C_NORM)]))
-    speed_groups.append((lab, [('codemap (python process)', c['codemap_ms_per_lookup'], C_CM), (f"usual ({c.get('grep_tool') or 'grep'} + read)", c['normal_ms_per_lookup'], C_NORM)]))
+    saved_groups.append((lab, [('saved', 100 - pct(c['codemap_chars'], c['normal_chars']), C_CM)]))
+    out_groups.append((lab, [('outline', 100 - pct(c['outline_codemap_chars'], c['outline_normal_chars']), C_CM)]))
+    speed_groups.append((lab, [('codemap (python process)', c['codemap_ms_per_lookup'], C_CM), ('usual (grep + read)', c['normal_ms_per_lookup'], C_NORM)]))
+acc_groups = [(name.replace(' - ', ' (').replace('*', '') + ')' if ' - ' in name else name, [('found', fp, C_CM)]) for name, src, f, l, mb, t, fp, mi, fa, ep, ml in acc]
 
+P = lambda v: f'{v:.1f}%'
 charts = []
-if tok_groups:
-    charts.append(hbars('Tokens to find and read ONE function', 'average per function, every function in the project (tokens ~ characters / 4)',
-                        tok_groups, 'tokens', 'chart_tokens_function.svg'))
-    charts.append(hbars('Tokens to learn what is in ONE file', 'average per file: the whole file vs. the outline of functions/classes',
-                        out_groups, 'tokens', 'chart_tokens_file.svg'))
-    charts.append(hbars('Wall time of one lookup', 'milliseconds on this PC - both are instant next to an AI reply; the win is tokens, not ms',
-                        speed_groups, 'ms', 'chart_speed.svg', fmt=lambda v: f'{v:,.0f}'))
+charts.append(hbars('Functions found, per language', 'share of real functions codemap finds; 0 false hits in every row (table below)', acc_groups, '', 'chart_accuracy.svg', fmt=P, vmax_fixed=100))
+if allcost:
+    charts.append(hbars('Tokens saved to find and read ONE function', 'codemap def + show vs. grep + reading the whole file, every function in each project', saved_groups, '', 'chart_tokens_saved.svg', fmt=P, vmax_fixed=100))
+    charts.append(hbars('Tokens per function lookup', 'average per function (tokens ~ characters / 4). Generated files have short functions, real projects are the realistic case', tok_groups, 'tokens', 'chart_tokens_function.svg'))
+    charts.append(hbars('Tokens saved to learn what is in ONE file', 'codemap outline -f vs. reading the whole file', out_groups, '', 'chart_tokens_file.svg', fmt=P, vmax_fixed=100))
+    charts.append(hbars('Wall time of one lookup', 'milliseconds on one PC. codemap starts a Python process each call; the win is tokens, not ms', speed_groups, 'ms', 'chart_speed.svg'))
 
 
 # ------------------------------------------------------------------ markdown snippets for the README
@@ -109,8 +113,8 @@ def md_table():
 def md_cost():
     L = ['| Project | Files | Lines | Functions | Tokens: usual way | Tokens: codemap | Saved | Outline vs whole file | Full index build |',
          '|---|---:|---:|---:|---:|---:|---:|---:|---:|']
-    for k, c in cost.items():
-        L.append(f"| {labels.get(k, k)} | {c['files']} | {c['lines']:,} | {c['functions']:,} | {c['normal_chars'] // 4:,} | {c['codemap_chars'] // 4:,} | "
+    for lab, c in allcost:
+        L.append(f"| {lab} | {c['files']} | {c['lines']:,} | {c['functions']:,} | {c['normal_chars'] // 4:,} | {c['codemap_chars'] // 4:,} | "
                  f"**{100 - pct(c['codemap_chars'], c['normal_chars']):.0f}%** | {100 - pct(c['outline_codemap_chars'], c['outline_normal_chars']):.0f}% less | {c['full_index_seconds']:.2f} s |")
     return '\n'.join(L)
 
@@ -132,8 +136,8 @@ for p in codemap.walk(ROOT):
     if r.startswith(('tests/', 'docs/')) and not r.startswith('tests/samples/'): continue
     idx['files'][r] = codemap.parse_file(p)
 bugs = {'bugs': [
-    {'id': 1, 'desc': 'Zombie keeps attacking after death', 'status': 'open', 'added': R['date'],
-     'at': [{'file': 'tests/samples/Sample.cs', 'func': 'Zombie.Update', 'note': 'Die() is called but the attack timer is not stopped'}], 'notes': ['repro: kill it mid-swing']},
+    {'id': 1, 'desc': 'Cancelled order can still be charged', 'status': 'open', 'added': R['date'],
+     'at': [{'file': 'tests/samples/Sample.cs', 'func': 'Order.Update', 'note': 'Cancel() runs but the pending charge is not cleared'}], 'notes': ['repro: cancel during checkout']},
     {'id': 2, 'desc': 'Rust char literals with braces broke end lines', 'status': 'done', 'added': R['date'], 'fix': 'char literals are blanked like strings',
      'at': [{'file': 'codemap_langs.py', 'func': 'blank', 'note': ''}], 'notes': []}]}
 dp = codemap_html.write(ROOT, idx, bugs, out=os.path.join(DOCS, 'demo.html'))
@@ -156,15 +160,15 @@ body{{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 -apple-system
 .btn{{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:10px 18px;border-radius:9px;font-weight:600;margin:0 10px 26px 0}}
 .btn.alt{{background:transparent;color:var(--acc);border:1px solid var(--acc)}}
 .card{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:22px;overflow-x:auto}}
-.card img{{max-width:100%;height:auto;display:block;border-radius:10px}}
+.card svg{{max-width:100%;height:auto;display:block;border-radius:10px}}
 table{{border-collapse:collapse;width:100%;font-size:13px}}th,td{{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}}
 th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){{text-align:left}}th{{color:var(--mut);font-weight:600}}
 .note{{color:var(--mut);font-size:13px}}
 </style></head><body><div class=w>
 <h1><b>codemap</b> benchmark</h1>
 <div class=lead>How well does it find functions, and how many tokens does it save an AI coding agent? Every number below is from <code>tests/bench.py</code> ({esc(R['date'])}). Results contain only counts - no file names, no code.</div>
-<a class=btn href="demo.html">Open the live demo viewer</a><a class="btn alt" href="https://github.com/">Back to the repository</a>
-{''.join(f'<div class=card><img src="{c}" alt="{esc(c)}"></div>' for c in charts)}
+<a class=btn href="demo.html">Open the live demo viewer</a><a class="btn alt" href="https://github.com/slon221/codemap">Repository</a>
+{''.join('<div class=card>' + open(os.path.join(DOCS, c), encoding='utf-8').read().replace("width='780'", "width='100%'", 1) + '</div>' for c in charts)}
 <div class=card><h3 style="margin-top:0">Accuracy</h3>{html_table(md_table())}
 <p class=note>* The fallback parser is only used for Python files that do not parse (syntax errors mid-edit). Generated files mix strings and comments full of fake definitions, one-line bodies, Allman braces, multi-line signatures, char literals with braces and nested lambdas.</p></div>
 <div class=card><h3 style="margin-top:0">Tokens and speed</h3>{html_table(md_cost())}
